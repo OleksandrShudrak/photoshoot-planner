@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> – Фотозйомки</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<% if (user) { %>
+<%
+  const links = [['', 'Розклад'], ['shoots', 'Зйомки']];
+  if (isAdmin) links.push(['clients', 'Клієнти'], ['photographers', 'Фотографи'], ['locations', 'Локації'], ['users', 'Користувачі']);
+%>
+<header class="topbar">
+  <nav>
+    <% for (const [path, label] of links) { %>
+      <a href="/<%= path %>" <% if (locals.section === path) { %>aria-current="page"<% } %>><%= label %></a>
+    <% } %>
+    <form method="post" action="/logout">
+      <span><%= user.email %></span>
+      <button class="link">Вийти</button>
+    </form>
+  </nav>
+</header>
+<% } %>
+<main>

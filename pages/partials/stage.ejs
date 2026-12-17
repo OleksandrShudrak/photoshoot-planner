@@ -1,0 +1,7 @@
+<%# Етап зйомки: п'ять кадрів, заповнені до поточного %>
+<span class="stage <%= status %>">
+  <% if (status !== 'cancelled') { %>
+    <span class="frames" aria-hidden="true"><% STAGES.forEach((stage, i) => { %><i class="<%= i <= STAGES.indexOf(status) ? 'done' : '' %>"></i><% }) %></span>
+  <% } %>
+  <%= STATUSES[status].label %>
+</span>

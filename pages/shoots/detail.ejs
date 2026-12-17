@@ -1,0 +1,46 @@
+<% const title = `${shoot.client.name}, ${shoot.type.toLowerCase()} зйомка`; const [main, ...other] = STATUSES[shoot.status].next; %>
+<%- include('../partials/header', { title }) %>
+<div class="page-head">
+  <h1><%= title %></h1>
+  <% if (isAdmin) { %>
+  <a class="button" href="/shoots/<%= shoot.id %>/edit">Редагувати</a>
+  <form method="post" action="/shoots/<%= shoot.id %>/delete" onsubmit="return confirm('Видалити зйомку разом з її історією? Відновити її не вийде.')">
+    <button>Видалити</button>
+  </form>
+  <% } %>
+</div>
+
+<% if (Object.keys(errors).length) { %><p class="alert" role="alert"><%= Object.values(errors).join('. ') %></p><% } %>
+
+<div class="detail">
+  <section class="panel">
+    <dl>
+      <dt>Коли</dt><dd><%= formatDate(shoot.startAt) %>, <%= toTimeInput(shoot.startAt) %>–<%= toTimeInput(shoot.endAt) %></dd>
+      <dt>Фотограф</dt><dd><%= shoot.photographer.name %>, <%= shoot.photographer.phone %></dd>
+      <dt>Локація</dt><dd><%= [shoot.location.name, shoot.location.address].filter(Boolean).join(', ') %></dd>
+      <dt>Клієнт</dt><dd><%= [shoot.client.phone, shoot.client.email].filter(Boolean).join(', ') %></dd>
+      <dt>Здати фото до</dt><dd class="<%= isOverdue(shoot) ? 'overdue' : '' %>"><%= formatDate(shoot.dueDate) %><%= isOverdue(shoot) ? ', прострочено' : '' %></dd>
+      <% if (shoot.price !== null) { %><dt>Вартість</dt><dd><%= formatMoney(shoot.price) %></dd><% } %>
+      <% if (shoot.notes) { %><dt>Нотатки</dt><dd class="notes"><%= shoot.notes %></dd><% } %>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2><%- include('../partials/stage', { status: shoot.status }) %></h2>
+    <form class="status-form" method="post" action="/shoots/<%= shoot.id %>/status">
+      <label for="comment">Коментар до зміни етапу</label>
+      <input id="comment" name="comment" maxlength="300">
+      <div class="actions">
+        <button class="primary" name="status" value="<%= main.to %>"><%= main.action %></button>
+        <% for (const step of other) { %><button name="status" value="<%= step.to %>"><%= step.action %></button><% } %>
+      </div>
+    </form>
+    <ol class="history">
+      <% for (const change of shoot.history) { %>
+        <li><b><%= STATUSES[change.status].label %></b> <time><%= formatShortDate(change.createdAt) %>, <%= toTimeInput(change.createdAt) %></time>
+          <% if (change.comment) { %><p><%= change.comment %></p><% } %></li>
+      <% } %>
+    </ol>
+  </section>
+</div>
+<%- include('../partials/footer') %>

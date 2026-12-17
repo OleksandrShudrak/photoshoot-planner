@@ -1,0 +1,13 @@
+<% const title = form.id ? 'Редагування фотографа' : 'Новий фотограф'; %>
+<%- include('../partials/header', { title }) %>
+<h1><%= title %></h1>
+<form class="panel form" method="post" action="/photographers<%= form.id ? `/${form.id}` : '' %>">
+  <%- include('../partials/field', { name: 'name', label: "Ім'я", attrs: 'required maxlength="120"' }) %>
+  <%- include('../partials/field', { name: 'phone', label: 'Телефон', type: 'tel', attrs: 'required maxlength="20"' }) %>
+  <%- include('../partials/field', { name: 'specialization', label: 'Спеціалізація', attrs: 'maxlength="120"' }) %>
+  <div class="actions wide">
+    <button class="primary">Зберегти</button>
+    <a class="button" href="/photographers">Не зберігати</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

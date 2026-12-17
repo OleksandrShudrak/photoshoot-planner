@@ -1,0 +1,13 @@
+<%# Список вибору: name, label, options [[значення, назва]]; необов'язково: addUrl %>
+<% const error = errors[name]; %>
+<div class="field">
+  <label for="<%= name %>"><%= label %></label>
+  <select id="<%= name %>" name="<%= name %>" required <% if (error) { %>aria-invalid="true" aria-describedby="<%= name %>-error"<% } %>>
+    <option value="">Оберіть</option>
+    <% for (const [value, text] of options) { %>
+      <option value="<%= value %>" <% if (String(value) === String(form[name])) { %>selected<% } %>><%= text %></option>
+    <% } %>
+  </select>
+  <% if (error) { %><p class="error" id="<%= name %>-error"><%= error %></p>
+  <% } else if (locals.addUrl && !options.length) { %><p class="hint">Список порожній. <a href="<%= addUrl %>">Додати запис</a></p><% } %>
+</div>

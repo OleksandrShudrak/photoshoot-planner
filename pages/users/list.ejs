@@ -1,0 +1,26 @@
+<%- include('../partials/header', { title: 'Користувачі' }) %>
+<div class="page-head">
+  <h1>Користувачі</h1>
+  <a class="button primary" href="/users/new">Додати користувача</a>
+</div>
+<% if (errors.form) { %><p class="alert" role="alert"><%= errors.form %></p><% } %>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Пошта</th><th>Роль</th><th><span class="sr-only">Дії</span></th></tr></thead>
+    <tbody>
+      <% for (const item of items) { %>
+        <tr>
+          <td><%= item.email %></td>
+          <td><%= item.role === 'admin' ? 'Адміністратор' : 'Фотограф' %><% if (item.photographer) { %><small><%= item.photographer.name %></small><% } %></td>
+          <td class="row-actions">
+            <a href="/users/<%= item.id %>/edit">Редагувати</a>
+            <% if (item.id !== user.id) { %>
+              <form method="post" action="/users/<%= item.id %>/delete" onsubmit="return confirm('Видалити цього користувача? Він одразу втратить доступ.')"><button class="link">Видалити</button></form>
+            <% } %>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

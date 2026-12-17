@@ -1,0 +1,63 @@
+<%- include('../partials/header', { title: 'Зйомки' }) %>
+<%
+  const link = (changes) => {
+    const params = Object.entries({ ...filter, ...changes }).filter(([, value]) => value);
+    return '/shoots?' + new URLSearchParams(params);
+  };
+  const tabs = [['', 'Усі', counts.all], ...Object.keys(STATUSES).map((s) => [s, STATUSES[s].label, counts[s] || 0])];
+  if (counts.overdue || filter.status === 'overdue') tabs.push(['overdue', 'Прострочені', counts.overdue]);
+%>
+<div class="page-head">
+  <h1>Зйомки</h1>
+  <% if (isAdmin) { %>
+  <form class="filters">
+    <input type="hidden" name="status" value="<%= filter.status %>">
+    <% for (const [name, label, options] of [['clientId', 'Усі клієнти', clients], ['photographerId', 'Усі фотографи', photographers]]) { %>
+      <select name="<%= name %>" aria-label="<%= label %>" onchange="this.form.submit()">
+        <option value=""><%= label %></option>
+        <% for (const o of options) { %>
+          <option value="<%= o.id %>" <% if (String(o.id) === filter[name]) { %>selected<% } %>><%= o.name %></option>
+        <% } %>
+      </select>
+    <% } %>
+  </form>
+  <a class="button primary" href="/shoots/new">Нова зйомка</a>
+  <% } %>
+</div>
+
+<nav class="tabs" aria-label="Статус">
+  <% for (const [status, label, count] of tabs) { %>
+    <a class="<%= status %>" href="<%= link({ status }) %>" <% if (filter.status === status) { %>aria-current="page"<% } %>><%= label %> <span><%= count %></span></a>
+  <% } %>
+</nav>
+
+<% if (!shoots.length) { %>
+  <p class="empty">Тут поки немає зйомок.</p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Дата</th><th>Клієнт</th><th>Фотограф</th><th>Локація</th><th>Етап</th><th>Здати фото до</th></tr></thead>
+      <tbody>
+        <% for (const shoot of shoots) { %>
+          <tr>
+            <td class="nowrap"><%= formatShortDate(shoot.startAt) %>, <%= toTimeInput(shoot.startAt) %></td>
+            <td><a href="/shoots/<%= shoot.id %>"><%= shoot.client.name %></a><small><%= shoot.type %></small></td>
+            <td><%= shoot.photographer.name %></td>
+            <td><%= shoot.location.name %></td>
+            <td class="nowrap"><%- include('../partials/stage', { status: shoot.status }) %></td>
+            <td class="nowrap <%= isOverdue(shoot) ? 'overdue' : '' %>"><%= formatShortDate(shoot.dueDate) %><% if (isOverdue(shoot)) { %><small>прострочено</small><% } %></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<% if (pages > 1) { %>
+  <nav class="pager" aria-label="Сторінки">
+    <% if (page > 1) { %><a class="button" href="<%= link({ page: page - 1 }) %>">← Попередня</a><% } %>
+    <span>Сторінка <%= page %> з <%= pages %></span>
+    <% if (page < pages) { %><a class="button" href="<%= link({ page: page + 1 }) %>">Наступна →</a><% } %>
+  </nav>
+<% } %>
+<%- include('../partials/footer') %>

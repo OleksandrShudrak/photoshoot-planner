@@ -1,0 +1,13 @@
+<% const title = form.id ? 'Редагування локації' : 'Нова локація'; %>
+<%- include('../partials/header', { title }) %>
+<h1><%= title %></h1>
+<form class="panel form" method="post" action="/locations<%= form.id ? `/${form.id}` : '' %>">
+  <%- include('../partials/field', { name: 'name', label: 'Назва', attrs: 'required maxlength="120"' }) %>
+  <%- include('../partials/field', { name: 'address', label: 'Адреса', attrs: 'maxlength="200"' }) %>
+  <%- include('../partials/select', { name: 'kind', label: 'Тип', options: [['studio', 'Студія (одна зйомка одночасно)'], ['outdoor', 'Відкрита (без обмежень)']] }) %>
+  <div class="actions wide">
+    <button class="primary">Зберегти</button>
+    <a class="button" href="/locations">Не зберігати</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

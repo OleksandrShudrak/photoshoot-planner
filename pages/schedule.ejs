@@ -1,0 +1,52 @@
+<%- include('partials/header', { title: 'Розклад' }) %>
+<% const query = photographerId ? `&photographerId=${encodeURIComponent(photographerId)}` : ''; %>
+<div class="page-head">
+  <h1><%= formatDayMonth(week.days[0].date) %> – <%= formatDayMonth(week.days[6].date) %></h1>
+  <div class="week-nav">
+    <a class="button" href="/?date=<%= week.previous %><%= query %>" aria-label="Попередній тиждень">←</a>
+    <% if (!week.isCurrentWeek) { %><a class="button" href="/?<%= query.slice(1) %>">Цей тиждень</a><% } %>
+    <a class="button" href="/?date=<%= week.next %><%= query %>" aria-label="Наступний тиждень">→</a>
+  </div>
+  <% if (isAdmin) { %>
+  <form class="filters">
+    <input type="hidden" name="date" value="<%= week.current %>">
+    <select name="photographerId" aria-label="Фотограф" onchange="this.form.submit()">
+      <option value="">Усі фотографи</option>
+      <% for (const p of photographers) { %>
+        <option value="<%= p.id %>" <% if (String(p.id) === photographerId) { %>selected<% } %>><%= p.name %></option>
+      <% } %>
+    </select>
+  </form>
+  <a class="button primary" href="/shoots/new">Нова зйомка</a>
+  <% } %>
+</div>
+
+<div class="week" style="--hours: <%= week.lastHour - week.firstHour %>">
+  <div class="hours" aria-hidden="true">
+    <% for (let hour = week.firstHour; hour < week.lastHour; hour++) { %><span><%= hour %>:00</span><% } %>
+  </div>
+  <% for (const day of week.days) { %>
+    <section class="day <%= day.isToday ? 'today' : '' %>">
+      <h2>
+        <span><%= formatWeekday(day.date) %> <b><%= day.date.getDate() %></b></span>
+        <% if (isAdmin) { %><a href="/shoots/new?date=<%= day.key %>" aria-label="Додати зйомку на <%= formatDayMonth(day.date) %>">+</a><% } %>
+      </h2>
+      <div class="slots">
+        <% for (const { shoot, start, end, lane, lanes } of day.blocks) { %>
+          <a class="block <%= shoot.status %>" href="/shoots/<%= shoot.id %>"
+             title="<%= STATUSES[shoot.status].label %>, <%= shoot.location.name %>"
+             style="--start: <%= start - week.firstHour %>; --length: <%= end - start %>; --lane: <%= lane %>; --lanes: <%= lanes %>">
+            <time><%= toTimeInput(shoot.startAt) %>–<%= toTimeInput(shoot.endAt) %></time>
+            <b><%= shoot.client.name %></b>
+            <span><%= shoot.type %></span>
+            <span><%= shoot.photographer.name %></span>
+          </a>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+</div>
+<ul class="legend">
+  <% for (const status of STAGES) { %><li class="<%= status %>"><%= STATUSES[status].label %></li><% } %>
+</ul>
+<%- include('partials/footer') %>

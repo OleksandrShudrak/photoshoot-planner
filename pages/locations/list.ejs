@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: 'Локації' }) %>
+<div class="page-head">
+  <h1>Локації</h1>
+  <a class="button primary" href="/locations/new">Додати локацію</a>
+</div>
+<% if (errors.form) { %><p class="alert" role="alert"><%= errors.form %></p><% } %>
+<% if (!items.length) { %>
+  <p class="empty">Список поки порожній.</p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Назва</th><th>Адреса</th><th>Тип</th><th>Зйомки</th><th><span class="sr-only">Дії</span></th></tr></thead>
+      <tbody>
+        <% for (const item of items) { %>
+          <tr>
+            <td><%= item.name %></td>
+            <td><%= item.address %></td>
+            <td><%= item.kind === "studio" ? "Студія" : "Відкрита" %></td>
+            <td><%= item.get("shootCount") %></td>
+            <td class="row-actions">
+              <a href="/locations/<%= item.id %>/edit">Редагувати</a>
+              <form method="post" action="/locations/<%= item.id %>/delete" onsubmit="return confirm('Видалити цей запис?')"><button class="link">Видалити</button></form>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

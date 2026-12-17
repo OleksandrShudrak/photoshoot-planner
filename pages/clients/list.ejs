@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: 'Клієнти' }) %>
+<div class="page-head">
+  <h1>Клієнти</h1>
+  <a class="button primary" href="/clients/new">Додати клієнта</a>
+</div>
+<% if (errors.form) { %><p class="alert" role="alert"><%= errors.form %></p><% } %>
+<% if (!items.length) { %>
+  <p class="empty">Список поки порожній.</p>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ім'я</th><th>Телефон</th><th>Пошта</th><th>Зйомки</th><th><span class="sr-only">Дії</span></th></tr></thead>
+      <tbody>
+        <% for (const item of items) { %>
+          <tr>
+            <td><%= item.name %><% if (item.notes) { %><small><%= item.notes %></small><% } %></td>
+            <td class="nowrap"><%= item.phone %></td>
+            <td><%= item.email %></td>
+            <td><a href="/shoots?clientId=<%= item.id %>"><%= item.get("shootCount") %></a></td>
+            <td class="row-actions">
+              <a href="/clients/<%= item.id %>/edit">Редагувати</a>
+              <form method="post" action="/clients/<%= item.id %>/delete" onsubmit="return confirm('Видалити цей запис?')"><button class="link">Видалити</button></form>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

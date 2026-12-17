@@ -1,0 +1,19 @@
+<% const title = form.id ? 'Редагування користувача' : 'Новий користувач'; %>
+<%- include('../partials/header', { title }) %>
+<h1><%= title %></h1>
+<form class="panel form" method="post" action="/users<%= form.id ? `/${form.id}` : '' %>">
+  <%- include('../partials/field', { name: 'email', label: 'Пошта', type: 'email', attrs: 'required maxlength="120" autocomplete="off"' }) %>
+  <%- include('../partials/select', { name: 'access', label: 'Хто це', options: [['admin', 'Адміністратор'], ...photographers.map((p) => [p.id, `Фотограф: ${p.name}`])] }) %>
+  <%- include('../partials/field', {
+    name: 'password',
+    label: form.id ? 'Новий пароль' : 'Пароль',
+    type: 'password',
+    hint: form.id ? 'Залиште порожнім, щоб не змінювати' : 'Щонайменше 8 символів',
+    attrs: `minlength="8" autocomplete="new-password" ${form.id ? '' : 'required'}`,
+  }) %>
+  <div class="actions wide">
+    <button class="primary">Зберегти</button>
+    <a class="button" href="/users">Не зберігати</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

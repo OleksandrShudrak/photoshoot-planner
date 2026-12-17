@@ -1,0 +1,11 @@
+<%- include('partials/header', { title: 'Вхід' }) %>
+<div class="sign-in">
+  <h1>Розклад фотозйомок</h1>
+  <% if (errors.form) { %><p class="alert" role="alert"><%= errors.form %></p><% } %>
+  <form class="panel form" method="post" action="/login">
+    <%- include('partials/field', { name: 'email', label: 'Пошта', type: 'email', wide: true, attrs: 'required autocomplete="username"' }) %>
+    <%- include('partials/field', { name: 'password', label: 'Пароль', type: 'password', wide: true, attrs: 'required autocomplete="current-password"' }) %>
+    <div class="actions wide"><button class="primary">Увійти</button></div>
+  </form>
+</div>
+<%- include('partials/footer') %>

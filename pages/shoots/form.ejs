@@ -1,0 +1,22 @@
+<% const title = form.id ? 'Редагування зйомки' : 'Нова зйомка'; const pairs = (items) => items.map((item) => [item.id, item.name]); %>
+<%- include('../partials/header', { title }) %>
+<h1><%= title %></h1>
+<form class="panel form" method="post" action="/shoots<%= form.id ? `/${form.id}` : '' %>">
+  <%- include('../partials/select', { name: 'clientId', label: 'Клієнт', options: pairs(clients), addUrl: '/clients/new' }) %>
+  <%- include('../partials/select', { name: 'type', label: 'Тип зйомки', options: types.map((t) => [t, t]) }) %>
+  <%- include('../partials/select', { name: 'photographerId', label: 'Фотограф', options: pairs(photographers), addUrl: '/photographers/new' }) %>
+  <%- include('../partials/select', { name: 'locationId', label: 'Локація', options: pairs(locations), addUrl: '/locations/new' }) %>
+  <%- include('../partials/field', { name: 'date', label: 'Дата', type: 'date', attrs: 'required' }) %>
+  <div class="times">
+    <%- include('../partials/field', { name: 'startTime', label: 'Початок', type: 'time', attrs: 'required' }) %>
+    <%- include('../partials/field', { name: 'endTime', label: 'Завершення', type: 'time', attrs: 'required' }) %>
+  </div>
+  <%- include('../partials/field', { name: 'dueDate', label: 'Здати фото до', type: 'date', hint: 'Якщо не вказати, буде 14 днів після зйомки' }) %>
+  <%- include('../partials/field', { name: 'price', label: 'Вартість, грн', type: 'number', attrs: 'min="0" step="0.01"' }) %>
+  <%- include('../partials/field', { name: 'notes', label: 'Нотатки', type: 'textarea', wide: true }) %>
+  <div class="actions wide">
+    <button class="primary"><%= form.id ? 'Зберегти' : 'Додати зйомку' %></button>
+    <a class="button" href="<%= form.id ? `/shoots/${form.id}` : '/' %>">Не зберігати</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,14 @@
+<% const title = form.id ? 'Редагування клієнта' : 'Новий клієнт'; %>
+<%- include('../partials/header', { title }) %>
+<h1><%= title %></h1>
+<form class="panel form" method="post" action="/clients<%= form.id ? `/${form.id}` : '' %>">
+  <%- include('../partials/field', { name: 'name', label: "Ім'я або назва", attrs: 'required maxlength="120"' }) %>
+  <%- include('../partials/field', { name: 'phone', label: 'Телефон', type: 'tel', attrs: 'required maxlength="20"' }) %>
+  <%- include('../partials/field', { name: 'email', label: 'Пошта', type: 'email', attrs: 'maxlength="120"' }) %>
+  <%- include('../partials/field', { name: 'notes', label: 'Нотатки', type: 'textarea', wide: true }) %>
+  <div class="actions wide">
+    <button class="primary">Зберегти</button>
+    <a class="button" href="/clients">Не зберігати</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

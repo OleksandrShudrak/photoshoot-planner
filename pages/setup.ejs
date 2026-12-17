@@ -1,0 +1,11 @@
+<%- include('partials/header', { title: 'Перший запуск' }) %>
+<div class="sign-in">
+  <h1>Створіть адміністратора</h1>
+  <p>Користувачів ще немає. Адміністратор керує розкладом і додає інших користувачів.</p>
+  <form class="panel form" method="post" action="/setup">
+    <%- include('partials/field', { name: 'email', label: 'Пошта', type: 'email', wide: true, attrs: 'required maxlength="120" autocomplete="username"' }) %>
+    <%- include('partials/field', { name: 'password', label: 'Пароль', type: 'password', wide: true, hint: 'Щонайменше 8 символів', attrs: 'required minlength="8" autocomplete="new-password"' }) %>
+    <div class="actions wide"><button class="primary">Створити й увійти</button></div>
+  </form>
+</div>
+<%- include('partials/footer') %>

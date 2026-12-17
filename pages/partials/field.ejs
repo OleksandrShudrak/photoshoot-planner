@@ -1,0 +1,13 @@
+<%# Поле форми: name, label; необов'язково: type, hint, attrs, wide %>
+<% const error = errors[name]; const isText = locals.type === 'textarea'; %>
+<div class="field <%= locals.wide ? 'wide' : '' %>">
+  <label for="<%= name %>"><%= label %></label>
+  <% if (isText) { %>
+    <textarea id="<%= name %>" name="<%= name %>" rows="4" maxlength="2000"><%= form[name] %></textarea>
+  <% } else { %>
+    <input id="<%= name %>" name="<%= name %>" type="<%= locals.type || 'text' %>" value="<%= locals.type === 'password' ? '' : form[name] %>"
+      <%- locals.attrs || '' %> <% if (error) { %>aria-invalid="true" aria-describedby="<%= name %>-error"<% } %>>
+  <% } %>
+  <% if (error) { %><p class="error" id="<%= name %>-error"><%= error %></p>
+  <% } else if (locals.hint) { %><p class="hint"><%= hint %></p><% } %>
+</div>
